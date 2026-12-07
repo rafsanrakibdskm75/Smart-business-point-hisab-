@@ -1,0 +1,6 @@
+{
+  "name": "Hisab",
+  "description": "Smart daily income and expense tracker with English and Bangla support, daily ledger carry-forward, interactive analytics charts, and CSV/Excel export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
