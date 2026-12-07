@@ -4,6 +4,9 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -66,6 +70,7 @@ import com.example.domain.model.TransactionType
 import com.example.domain.util.DateUtils
 import com.example.ui.components.AddEditTransactionSheet
 import com.example.ui.components.BusinessProfileDialog
+import com.example.ui.components.HisabSplashScreen
 import com.example.ui.components.MonthlyReportSheet
 import com.example.ui.components.PinLockOverlay
 import com.example.ui.components.StartingBalanceDialog
@@ -125,6 +130,7 @@ fun HisabApp(viewModel: HisabViewModel) {
     var showBusinessProfileDialog by remember { mutableStateOf(false) }
     var showThemeSkinDialog by remember { mutableStateOf(false) }
     var showMonthlyReportSheet by remember { mutableStateOf(false) }
+    var showSplash by rememberSaveable { mutableStateOf(true) }
     var pendingSaveExportType by remember { mutableStateOf<ExportTargetType?>(null) }
     var pendingPdfMonth by remember { mutableStateOf<Pair<Int, Int>?>(null) }
 
@@ -294,9 +300,10 @@ fun HisabApp(viewModel: HisabViewModel) {
         language = uiState.settings.language
     ) {
         CompositionLocalProvider(LocalStrings provides strings) {
-            if (uiState.isLocked) {
-                PinLockOverlay(onVerifyPin = viewModel::verifyAndUnlock)
-            } else {
+            Box(modifier = Modifier.fillMaxSize()) {
+                if (uiState.isLocked) {
+                    PinLockOverlay(onVerifyPin = viewModel::verifyAndUnlock)
+                } else {
                 val navController = rememberNavController()
                 val backStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = backStackEntry?.destination?.route ?: ROUTE_HOME
@@ -564,6 +571,18 @@ fun HisabApp(viewModel: HisabViewModel) {
                             )
                         },
                         onDismiss = { showMonthlyReportSheet = false }
+                    )
+                }
+            }
+
+                AnimatedVisibility(
+                    visible = showSplash,
+                    exit = fadeOut(animationSpec = tween(durationMillis = 320))
+                ) {
+                    HisabSplashScreen(
+                        language = uiState.settings.language,
+                        businessName = uiState.settings.businessName,
+                        onFinished = { showSplash = false }
                     )
                 }
             }

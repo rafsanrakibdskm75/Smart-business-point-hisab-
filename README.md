@@ -8,7 +8,10 @@
 [![Gradle](https://img.shields.io/badge/Gradle-9.3.1-02303A?style=for-the-badge&logo=gradle&logoColor=white)](#-requirements--toolchain-highlights)
 [![AGP](https://img.shields.io/badge/AGP-9.1.1-3DDC84?style=for-the-badge&logo=androidstudio&logoColor=white)](#-requirements--toolchain-highlights)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#-requirements--toolchain-highlights)
-[![Download APK](https://img.shields.io/badge/Download-APK%20(19%20MB)-059669?style=for-the-badge&logo=android&logoColor=white)](releases/Hisab-v1.0.apk?raw=true)
+[![Download APK](https://img.shields.io/badge/Download-APK%20(20%20MB)-059669?style=for-the-badge&logo=android&logoColor=white)](releases/Hisab-v1.0.apk?raw=true)
+
+<br/><br/>
+<img src="docs/screenshots/app_icon.png" alt="Hisab App Icon" width="88" />
 
 <h3>Smart Small-Business Point, Telecom/MFS Profit &amp; Loss, Daily Ledger &amp; Monthly PDF Statements</h3>
 <p><i>সহজ ভাষায় ছোট ব্যবসা, মোবাইল রিচার্জ, বিকাশ/নগদ এজেন্ট ও দৈনিক আয়-ব্যয় এবং লাভ-লসের স্মার্ট হিসাব অ্যাপ</i></p>
@@ -43,6 +46,9 @@
   - Switch the entire UI, Bangla numerals, dates, and PDF/CSV/Excel exports between English and বাংলা instantly.
 - **6 ReSkin Themes + Light/Dark Mode**:
   - Built-in theme skins (**Emerald Fintech**, **Royal Indigo**, **Warm Ledger**, **Ocean Teal**, **Crimson Rose**, **Obsidian Gold**) with centralized skin registry for effortless reskinning.
+- **Custom Adaptive App Icon & Branded Splash Screen**:
+  - Custom adaptive launcher icon across all screen densities (`mdpi` to `xxxhdpi`) with emerald ledger & Taka emblem.
+  - Native Android 12+ (`windowSplashScreen`) cold-start theme paired with an animated Compose splash screen that transitions into the dashboard or PIN lock.
 - **Backup, Export & Security**:
   - Multi-sheet **Excel (`.xlsx`)**, **UTF-8 CSV**, **JSON Backup & Restore**, **Custom Tags**, **Custom Categories**, and optional **4-digit PIN Lock**.
 
@@ -97,8 +103,15 @@ Anyone can download and install the ready-to-use Android APK directly from this 
 
 | Artifact | Package ID | Min Android | Size | Direct Download |
 | :--- | :--- | :--- | :--- | :--- |
-| **Hisab v1.0 APK (Direct)** | `com.nstudio.smarthisabapp` | Android 7.0 (API 24+) | `19 MB` | [![Download APK](https://img.shields.io/badge/Download%20Now-Hisab--v1.0.apk-059669?style=flat-square&logo=android&logoColor=white)](releases/Hisab-v1.0.apk?raw=true) |
+| **Hisab v1.0 APK (Direct)** | `com.nstudio.smarthisabapp` | Android 7.0 (API 24+) | `20 MB` | [![Download APK](https://img.shields.io/badge/Download%20Now-Hisab--v1.0.apk-059669?style=flat-square&logo=android&logoColor=white)](releases/Hisab-v1.0.apk?raw=true) |
+| **SHA-256 Checksum** | `releases/SHA256SUMS.txt` | Verify integrity | `65ac8c...7ed67` | [View Checksum](releases/SHA256SUMS.txt) |
 | **GitHub Releases / CI** | `com.nstudio.smarthisabapp` | Android 7.0 (API 24+) | Auto-built | [![GitHub Releases](https://img.shields.io/badge/View-Releases%20%2F%20CI-0F172A?style=flat-square&logo=github&logoColor=white)](../../releases) |
+
+### What's New in `v1.0`
+- Added custom adaptive app icon (`hisab_app_icon`) across all launcher densities (`mdpi`–`xxxhdpi`)
+- Added native Android 12+ splash window theme + animated Compose launch splash screen
+- Added Start Balance (`শুরুর ব্যালেন্স`), End Balance (`শেষ ব্যালেন্স`), Expense & Income (`ব্যয় ও আয়`), and automatic Loss (`লস`) labeling on negative balances
+- Added Monthly Summary Report viewer & multi-page shareable A4 PDF generator
 
 ### Installation Steps
 1. Click **[Download Now (`Hisab-v1.0.apk`)](releases/Hisab-v1.0.apk?raw=true)** above on your Android phone or PC.
@@ -107,7 +120,7 @@ Anyone can download and install the ready-to-use Android APK directly from this 
 4. Launch **Hisab (হিসাব)**, set your **Start Balance**, and toggle between **English** and **বাংলা** anytime.
 
 > [!NOTE]
-> **Zero Storage Permission Privacy:** Hisab uses Android's zero-permission Storage Access Framework (SAF) and scoped `FileProvider` for CSV, Excel (`.xlsx`), JSON backup, and monthly PDF sharing.
+> **Signing & Privacy:** `releases/Hisab-v1.0.apk` is pre-built and ready to install directly on Android devices. For Google Play Store upload builds (`./gradlew :app:assembleRelease`), supply your own upload keystore via `KEYSTORE_PATH`, `STORE_PASSWORD`, and `KEY_PASSWORD`. Hisab uses zero storage permissions via Android SAF & `FileProvider`.
 
 ---
 

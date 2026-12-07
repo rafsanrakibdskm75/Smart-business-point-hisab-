@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/hisab_launcher_icon_1796615288271"
+        android:drawable="@drawable/hisab_app_icon"
         android:gravity="center" />
 </layer-list>
