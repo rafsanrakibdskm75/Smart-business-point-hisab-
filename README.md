@@ -5,20 +5,20 @@
 <br/><br/>
 
 [![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B%20(API%2024--36)-059669?style=for-the-badge&logo=android&logoColor=white)](#-tested-devices--compatibility)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#tech-stack--architecture)
-[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](#tech-stack--architecture)
-[![Package](https://img.shields.io/badge/Package-com.nstudio.smarthisabapp-0F172A?style=for-the-badge)](#-download-apk)
-[![Bilingual](https://img.shields.io/badge/Language-English%20%7C%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-0D9488?style=for-the-badge)](#key-features)
+[![Gradle](https://img.shields.io/badge/Gradle-9.3.1-02303A?style=for-the-badge&logo=gradle&logoColor=white)](#-requirements--toolchain-highlights)
+[![AGP](https://img.shields.io/badge/AGP-9.1.1-3DDC84?style=for-the-badge&logo=androidstudio&logoColor=white)](#-requirements--toolchain-highlights)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#-requirements--toolchain-highlights)
+[![Download APK](https://img.shields.io/badge/Download-APK%20(19%20MB)-059669?style=for-the-badge&logo=android&logoColor=white)](releases/Hisab-v1.0.apk?raw=true)
 
 <h3>Smart Small-Business Point, Telecom/MFS Profit &amp; Loss, Daily Ledger &amp; Monthly PDF Statements</h3>
 <p><i>সহজ ভাষায় ছোট ব্যবসা, মোবাইল রিচার্জ, বিকাশ/নগদ এজেন্ট ও দৈনিক আয়-ব্যয় এবং লাভ-লসের স্মার্ট হিসাব অ্যাপ</i></p>
 
 <p>
   <a href="#-download-apk">Download APK</a> •
+  <a href="#-requirements--toolchain-highlights">Requirements &amp; Gradle</a> •
   <a href="#-app-walkthrough-animation">Live Animation</a> •
   <a href="#-screenshots">Screenshots</a> •
-  <a href="#-tested-devices--compatibility">Tested Devices</a> •
-  <a href="#-build-from-source">Build Guide</a>
+  <a href="#-tested-devices--compatibility">Tested Devices</a>
 </p>
 
 </div>
@@ -93,18 +93,44 @@
 
 ## 📦 Download APK
 
-| Artifact | Package ID | Min Android | Version | Download |
+Anyone can download and install the ready-to-use Android APK directly from this repository or via automated GitHub Actions / Releases:
+
+| Artifact | Package ID | Min Android | Size | Direct Download |
 | :--- | :--- | :--- | :--- | :--- |
-| **Hisab Android APK** | `com.nstudio.smarthisabapp` | Android 7.0 (API 24+) | `v1.0` | [![Download APK](https://img.shields.io/badge/Download-APK%20(v1.0)-059669?style=flat-square&logo=android&logoColor=white)](../../releases/latest) |
-| **Debug APK (Local Build)** | `com.nstudio.smarthisabapp` | Android 7.0 (API 24+) | `v1.0-debug` | `app/build/outputs/apk/debug/app-debug.apk` |
+| **Hisab v1.0 APK (Direct)** | `com.nstudio.smarthisabapp` | Android 7.0 (API 24+) | `19 MB` | [![Download APK](https://img.shields.io/badge/Download%20Now-Hisab--v1.0.apk-059669?style=flat-square&logo=android&logoColor=white)](releases/Hisab-v1.0.apk?raw=true) |
+| **GitHub Releases / CI** | `com.nstudio.smarthisabapp` | Android 7.0 (API 24+) | Auto-built | [![GitHub Releases](https://img.shields.io/badge/View-Releases%20%2F%20CI-0F172A?style=flat-square&logo=github&logoColor=white)](../../releases) |
 
 ### Installation Steps
-1. Download the `.apk` file from **[GitHub Releases](../../releases/latest)** (or build locally with `gradle assembleDebug`).
-2. Open the downloaded `.apk` on your Android device.
+1. Click **[Download Now (`Hisab-v1.0.apk`)](releases/Hisab-v1.0.apk?raw=true)** above on your Android phone or PC.
+2. Open the downloaded `.apk` file on your Android device (Android 7.0+).
 3. If prompted, allow **Install unknown apps** for your browser or file manager.
-4. Launch **Hisab (হিসাব)**, configure your **Start Balance**, and switch between **English** and **বাংলা** anytime.
+4. Launch **Hisab (হিসাব)**, set your **Start Balance**, and toggle between **English** and **বাংলা** anytime.
 
-> **Zero Storage Permission Privacy:** Hisab uses Android's zero-permission Storage Access Framework (SAF) and scoped `FileProvider` for CSV, Excel (`.xlsx`), JSON backup, and PDF sharing.
+> [!NOTE]
+> **Zero Storage Permission Privacy:** Hisab uses Android's zero-permission Storage Access Framework (SAF) and scoped `FileProvider` for CSV, Excel (`.xlsx`), JSON backup, and monthly PDF sharing.
+
+---
+
+## ⚙️ Requirements & Toolchain Highlights
+
+> [!IMPORTANT]
+> **Developer & Build Requirements:** Opening or building this project from source requires **Android Studio Panda / 2025.3+ (with AGP 9.1.1 support)**, **Gradle 9.3.1**, and **JDK 17 or JDK 21**. Older Android Studio versions that only support AGP 8.x will fail Gradle sync until updated.
+
+| Component | Required / Configured Version | Notes |
+| :--- | :--- | :--- |
+| **Android Studio** | **Panda / 2025.3.1+** (or latest Canary/Beta supporting AGP 9.1) | Required for Android Gradle Plugin `9.1.1` compatibility |
+| **Gradle Wrapper** | **Gradle `9.3.1`** (`gradle-9.3.1-bin.zip`) | Pre-configured in `gradle/wrapper/gradle-wrapper.properties` |
+| **Android Gradle Plugin (AGP)** | **`9.1.1`** | Built-in Kotlin support enabled |
+| **Java / JDK Runtime** | **JDK 21** (minimum **JDK 17**) | Required to run Gradle 9.3.1; compiles `Java 11` bytecode |
+| **Kotlin & KSP** | Kotlin **`2.4.21`** • KSP **`2.3.14`** | Configured via `gradle/libs.versions.toml` |
+| **Android SDK** | `compileSdk = 36` (`36.1`) • `targetSdk = 36` • `minSdk = 24` | Install Android 16 (API 36) Platform & Build-Tools via SDK Manager |
+| **Jetpack Compose BOM** | **`2024.09.00`** (Material 3) | Edge-to-edge UI + `NavigationCompose 2.8.9` |
+| **Local Database** | **Room `2.7.0`** + **DataStore `1.1.7`** | Offline-first SQLite with KSP annotation processing |
+
+### Quick Requirements Checklist
+- **Device Requirement (End Users):** Any Android phone, foldable, or tablet running **Android 7.0 Nougat (API 24)** or higher (~40 MB free storage).
+- **Developer Machine:** Minimum **8 GB RAM** (16 GB recommended for Android Emulator + Gradle 9.3 daemon) and an active internet connection on first Gradle sync.
+- **No Manual Keys Needed:** Runs 100% offline locally without requiring Firebase or external API keys to build and launch.
 
 ---
 
@@ -143,15 +169,18 @@ Hisab uses adaptive Material 3 layouts (`Compact`, `Medium`, and `Expanded` with
 git clone https://github.com/<your-username>/hisab-android.git
 cd hisab-android
 
-# Run all unit and Robolectric tests
-gradle :app:testDebugUnitTest
+# Run all unit and Robolectric tests (macOS / Linux)
+./gradlew :app:testDebugUnitTest
 
-# Build Debug APK
-gradle :app:assembleDebug
+# Build Debug APK (macOS / Linux)
+./gradlew :app:assembleDebug
 
-# Build Release APK (requires signing env vars)
-gradle :app:assembleRelease
+# Build Release APK (requires KEYSTORE_PATH, STORE_PASSWORD, KEY_PASSWORD env vars)
+./gradlew :app:assembleRelease
 ```
+
+> [!TIP]
+> On Windows, replace `./gradlew` with `gradlew.bat`. Automated builds are also configured in `.github/workflows/build-apk.yml` so pushing a commit or `v*` tag automatically compiles and attaches the APK on GitHub.
 
 ---
 
